@@ -23,6 +23,17 @@ interface Options {
   complete: CompletionProvider;
 }
 
+/** A state of the text for undo/redo. */
+interface Snapshot {
+  text: string;
+  start: number;
+  end: number;
+}
+
+const HISTORY_LIMIT = 500;
+/** Typing within this time (ms) is undone as one step. */
+const GROUP_TIME = 1000;
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const CLOSERS: Record<string, string> = { '(': ')', '"': '"' };
@@ -43,6 +54,11 @@ export class Editor {
   private selected = 0;
   private completionFrom = -1;
   private readOnly = false;
+  private undoStack: Snapshot[] = [];
+  private redoStack: Snapshot[] = [];
+  private lastSnapshot: Snapshot = { text: '', start: 0, end: 0 };
+  /** Kind and time of the last recorded edit, to group typing. */
+  private lastEdit = { kind: '', time: 0 };
 
   constructor(
     root: HTMLElement,
@@ -63,6 +79,12 @@ export class Editor {
     this.popup = root.querySelector('.editor-popup')!;
 
     this.textarea.addEventListener('input', () => this.changed(true));
+    this.textarea.addEventListener('beforeinput', (e) => {
+      if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') {
+        e.preventDefault();
+        this.history(e.inputType === 'historyUndo' ? 'undo' : 'redo');
+      } else this.markCaret();
+    });
     this.textarea.addEventListener('scroll', () => this.syncScroll());
     this.textarea.addEventListener('keydown', (e) => this.keydown(e));
     this.textarea.addEventListener('blur', () => setTimeout(() => this.closePopup(), 150));
@@ -91,6 +113,10 @@ export class Editor {
     this.options.onBreakpoints(this.breakpoints);
     this.textarea.setSelectionRange(0, 0);
     this.textarea.scrollTop = 0;
+    this.undoStack = [];
+    this.redoStack = [];
+    this.lastSnapshot = this.snapshot();
+    this.lastEdit = { kind: '', time: 0 };
     this.changed(false);
   }
 
@@ -132,9 +158,89 @@ export class Editor {
     this.revealLine(pos.line);
   }
 
+  /** Undoes the last edit (uses the browser's undo stack of the text area). */
+  undo(): void {
+    this.history('undo');
+  }
+
+  redo(): void {
+    this.history('redo');
+  }
+
+  get canUndo(): boolean {
+    return this.undoStack.length > 0;
+  }
+
+  get canRedo(): boolean {
+    return this.redoStack.length > 0;
+  }
+
+  private history(command: 'undo' | 'redo'): void {
+    if (this.readOnly) return;
+    const from = command === 'undo' ? this.undoStack : this.redoStack;
+    const to = command === 'undo' ? this.redoStack : this.undoStack;
+    const target = from.pop();
+    if (!target) return;
+    to.push(this.lastSnapshot);
+    this.closePopup();
+    const ta = this.textarea;
+    ta.focus();
+    ta.value = target.text;
+    ta.setSelectionRange(target.start, target.end);
+    this.lastSnapshot = target;
+    this.lastEdit = { kind: '', time: 0 };
+    this.render();
+    this.revealCaret();
+    this.options.onChange(this.value);
+  }
+
+  /** Remembers where the caret is before an edit, so that undo puts it back there. */
+  private markCaret(): void {
+    const ta = this.textarea;
+    if (ta.value === this.lastSnapshot.text) this.lastSnapshot = this.snapshot();
+  }
+
+  private snapshot(): Snapshot {
+    const ta = this.textarea;
+    return { text: ta.value, start: ta.selectionStart, end: ta.selectionEnd };
+  }
+
+  /** Stores the state before the current change; continuous typing becomes one step. */
+  private record(): void {
+    const now = this.snapshot();
+    const prev = this.lastSnapshot;
+    if (now.text === prev.text) {
+      this.lastSnapshot = now;
+      return;
+    }
+    const diff = now.text.length - prev.text.length;
+    const typed = diff === 1 ? now.text[now.start - 1] : '';
+    const kind = diff === 1 && typed !== '\n' ? (/\s/.test(typed) ? 'space' : 'type') : diff === -1 ? 'delete' : 'other';
+    const time = Date.now();
+    const group =
+      kind !== 'other' &&
+      time - this.lastEdit.time < GROUP_TIME &&
+      (kind === this.lastEdit.kind || (kind === 'space' && ['type', 'space-end'].includes(this.lastEdit.kind)));
+    if (!group) {
+      this.undoStack.push(prev);
+      if (this.undoStack.length > HISTORY_LIMIT) this.undoStack.shift();
+    }
+    // a word ends with a space: the next word starts a new step
+    this.lastEdit = { kind: kind === 'space' ? 'space-end' : kind, time };
+    this.redoStack = [];
+    this.lastSnapshot = now;
+  }
+
+  private revealCaret(): void {
+    const ta = this.textarea;
+    const line = ta.value.slice(0, ta.selectionStart).split('\n').length;
+    this.revealLine(line);
+  }
+
   /** Replaces the whole text but keeps undo possible. */
   replaceAll(text: string): void {
     const ta = this.textarea;
+    this.markCaret();
     ta.focus();
     ta.select();
     if (!document.execCommand('insertText', false, text)) {
@@ -156,6 +262,7 @@ export class Editor {
 
   private insertText(text: string, selectFrom?: number, selectTo?: number): void {
     const ta = this.textarea;
+    this.markCaret();
     const start = ta.selectionStart;
     if (!document.execCommand('insertText', false, text)) {
       ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, 'end');
@@ -193,6 +300,7 @@ export class Editor {
   }
 
   private changed(fromUser: boolean): void {
+    if (fromUser) this.record();
     this.render();
     if (fromUser) {
       this.options.onChange(this.value);
@@ -308,6 +416,12 @@ export class Editor {
         this.closePopup();
         return;
       }
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'z' || e.key.toLowerCase() === 'y')) {
+      // same keys on every platform: Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z
+      e.preventDefault();
+      this.history(e.key.toLowerCase() === 'y' || e.shiftKey ? 'redo' : 'undo');
+      return;
     }
     if (this.readOnly) return;
     if ((e.ctrlKey || e.metaKey) && e.key === ' ') {
