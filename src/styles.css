@@ -1114,6 +1114,7 @@ button.icon:hover {
 .help {
   width: min(1000px, calc(100vw - 32px));
   height: min(760px, calc(100vh - 32px));
+  height: min(760px, calc(100dvh - 32px));
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1149,6 +1150,10 @@ button.icon:hover {
 
 .help-logo {
   height: 28px;
+}
+
+.help-topics {
+  display: none;
 }
 
 .help-head form {
@@ -1347,13 +1352,75 @@ button.icon:hover {
   .splitter {
     display: none;
   }
+  /* full screen; the topic tree replaces the page while it is open */
+  .help {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .help-head {
+    padding: 8px 8px 8px 14px;
+  }
+  .help-head h2 {
+    flex: 0 1 auto;
+    margin-right: auto;
+  }
+  .help-topics {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .show-topics .help-topics {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
   .help-body {
     grid-template-columns: 1fr;
-    grid-template-rows: 160px 1fr;
   }
   .help-nav {
+    display: none;
     border-right: 0;
-    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .help-nav a,
+  .help-nav span {
+    padding: 6px 10px;
+  }
+  .show-topics .help-nav {
+    display: block;
+  }
+  .show-topics .help-content {
+    display: none;
+  }
+  .help-content {
+    padding: 12px 16px 24px;
+    font-size: 15px;
+  }
+  .help-content h1 {
+    font-size: 22px;
+    margin: 6px 0 10px;
+  }
+  .help-content h2 {
+    font-size: 18px;
+  }
+  .help-content h3,
+  .help-content h4 {
+    font-size: 16px;
+  }
+  .help-content table {
+    display: block;
+    overflow-x: auto;
   }
 }
 
