@@ -457,6 +457,7 @@ kbd {
   position: relative;
   flex: 1;
   min-width: 0;
+  overflow: hidden;
 }
 
 .editor-highlight,
@@ -473,7 +474,12 @@ kbd {
 }
 
 .editor-highlight {
-  overflow: hidden;
+  /* grows with the text; .editor-code clips it while it is moved by scrolling */
+  right: auto;
+  bottom: auto;
+  min-width: 100%;
+  min-height: 100%;
+  overflow: visible;
   pointer-events: none;
   color: var(--tk-id);
 }
