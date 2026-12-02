@@ -68,6 +68,9 @@ export class Help {
     };
     this.nav.addEventListener('click', follow);
     this.content.addEventListener('click', follow);
+    // narrow screens: the topic tree is shown instead of the page
+    const toggle = dialog.querySelector<HTMLButtonElement>('.help-topics')!;
+    toggle.addEventListener('click', () => this.showTopics(!dialog.classList.contains('show-topics')));
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
     });
@@ -101,7 +104,14 @@ export class Help {
     this.open(pageByFile.has(file) ? file : 'default.html');
   }
 
+  private showTopics(visible: boolean): void {
+    this.dialog.classList.toggle('show-topics', visible);
+    this.dialog.querySelector('.help-topics')!.setAttribute('aria-expanded', String(visible));
+    if (visible) this.nav.querySelector<HTMLElement>('a.active')?.scrollIntoView({ block: 'center' });
+  }
+
   private show(file: string): void {
+    this.showTopics(false);
     this.current = file;
     this.content.innerHTML = body(file);
     this.content.scrollTop = 0;
