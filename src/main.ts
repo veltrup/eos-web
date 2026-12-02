@@ -114,6 +114,7 @@ let storeTimer = 0;
 const editor = new Editor($('#editor'), {
   onChange: (text) => {
     updateDirty();
+    updateHistoryButtons();
     clearTimeout(compileTimer);
     compileTimer = window.setTimeout(() => recompile(), 300);
     clearTimeout(storeTimer);
@@ -131,6 +132,12 @@ inspector.clear();
 
 /** The file on disk the program is saved to (File System Access API only). */
 let fileHandle: FileSystemFileHandle | null = null;
+
+function updateHistoryButtons(): void {
+  const active = !!runner && !runner.done;
+  $<HTMLButtonElement>('#btn-undo').disabled = active || !editor.canUndo;
+  $<HTMLButtonElement>('#btn-redo').disabled = active || !editor.canRedo;
+}
 
 function updateDirty(): void {
   fileNameEl.textContent = fileName;
@@ -150,6 +157,7 @@ function loadSource(text: string, name: string, handle: FileSystemFileHandle | n
   store.set('source', editor.value);
   store.set('saved', savedText);
   updateDirty();
+  updateHistoryButtons();
   recompile();
   stage.clear();
   inspector.clear();
@@ -288,6 +296,7 @@ function updateControls(): void {
   btnRun.disabled = active && !paused;
   btnPause.disabled = !active || paused;
   btnStop.disabled = !active;
+  updateHistoryButtons();
   document.body.classList.toggle('is-running', active);
   showStatus();
 }
@@ -478,6 +487,8 @@ $('#btn-new').addEventListener('click', () => {
 $('#btn-open').addEventListener('click', () => void open());
 $('#btn-save').addEventListener('click', () => void save());
 $('#btn-save-as').addEventListener('click', () => void saveAs());
+$('#btn-undo').addEventListener('click', () => editor.undo());
+$('#btn-redo').addEventListener('click', () => editor.redo());
 $('#btn-format').addEventListener('click', () => {
   if (!runner || runner.done) editor.replaceAll(formatSource(editor.value));
 });
@@ -636,6 +647,8 @@ function wordAtCaret(): string {
 
 $('#btn-help').addEventListener('click', () => help.open());
 
+const inTextField = (t: EventTarget | null) => t instanceof HTMLTextAreaElement || (t instanceof HTMLInputElement && t.type !== 'range');
+
 document.addEventListener('keydown', (e) => {
   const mod = e.ctrlKey || e.metaKey;
   if (e.key === 'F1') {
@@ -646,6 +659,8 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'F5') run();
   else if (e.key === 'F6') pause();
   else if (e.key === 'F8') step();
+  else if (mod && !inTextField(e.target) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) editor.redo();
+  else if (mod && !inTextField(e.target) && e.key.toLowerCase() === 'z') editor.undo();
   else if (mod && e.shiftKey && e.key.toLowerCase() === 's') void saveAs();
   else if (mod && e.key.toLowerCase() === 's') void save();
   else if (mod && e.key.toLowerCase() === 'o') void open();
