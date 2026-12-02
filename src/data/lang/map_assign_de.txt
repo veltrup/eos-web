@@ -1,0 +1,58 @@
+ellipse.mittex            = setCenterX,real
+ellipse.mittey            = setCenterY,real
+ellipse.radiusx           = setRadiusX,real
+ellipse.radiusy           = setRadiusY,real
+
+window.gitterfarbe       = setGridColor,color
+window.hintergrundfarbe  = setBackgroundColor,color
+window.höhe         = setHeight,real
+window.breite            = setWidth,real
+window.oben              = setTop,real
+window.links             = setLeft,real
+window.name              = setTitle,string
+window.strichabstand     = setGridWidth,real
+
+filledfigure.füllart     = setFillStyle,fillstyle
+filledfigure.füllfarbe   = setFillColor,color
+
+circle.mittex              = setCenterX,real
+circle.mittey              = setCenterY,real
+circle.radius              = setRadius,real
+
+line.linienstärke   = setLineWidth,real
+line.linienart           = setLineStyle,linestyle
+line.farbe               = setLineColor,color
+line.x1                  = setX1,real
+line.y1                  = setY1,real
+line.x2                  = setX2,real
+line.y2                  = setY2,real
+
+square.seitenlänge  = setSide,real
+
+rectangle.höhe        = setHeight,real
+rectangle.breite           = setWidth,real
+rectangle.oben             = setTop,real
+rectangle.links            = setLeft,real
+rectangle.unten            = setBottom,real
+rectangle.rechts           = setRight,real
+
+linefigure.randfarbe       = setLineColor,color
+linefigure.randart         = setLineStyle,linestyle
+linefigure.randstärke = setLineWidth,real
+
+textfield.schriftfarbe            = setTextColor,color
+textfield.schriftgröße  = setTextSize,integer
+textfield.schriftart              = setFont,string
+textfield.ausrichtungvertikal     = setAlignmentVertical,alignment
+textfield.ausrichtungHorizontal   = setAlignmentHorizontal,alignment
+textfield.größeautomatischanpassen = setAutoAdjust,boolean
+textfield.durchsichtig            = setHideBorder,boolean
+
+plotter.turtlex            = setPenX,real
+plotter.turtley            = setPenY,real
+plotter.kurs               = setAngle,real
+plotter.turtlesichtbar     = setPenVisible,boolean
+
+figure.x                  = setX,real
+figure.y                  = setY,real
+figure.sichtbar           = setVisible,boolean

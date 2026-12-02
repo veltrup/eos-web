@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>          
+  <head>                  
+    <title>BNF          
+    </title>                  
+    <meta charset="UTF-8">          
+  </head>          
+  <body>                  
+    <p>             
+      <img src="../../../images/eos2.png" alt="EOS2">         
+    </p><H1>BNF</H1>Legende:           
+    <ul>             
+      <li>"" Terminal              
+      </li>             
+      <li>()* beliebig oft              
+      </li>             
+      <li>()+ mindestens einmal              
+      </li>             
+      <li>()? optional              
+      </li>             
+      <li>| oder              
+      </li>             
+      <li>~[] Alles au&szlig;er              
+      </li>             
+      <li>- Bereich              
+      </li>             
+      <li>&lt;&gt; Regul&auml;rer Ausdruck              
+      </li>             
+      <li>::= Produktion              
+      </li>         
+    </ul><H2>Kommentare</h2>&lt;SINGLE_LINE_COMMENT: "//" (~["\n","\r"])* ("\n" | "\r" | "\r\n")&gt;           
+    <br>&lt;MULTI_LINE_COMMENT: "/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/"&gt;          
+    <br>&lt;MULTI_LINE_COMMENT2: "{" (~["}"])* "}"&gt;          
+    <br><h2>Zahlen und Zeichenketten</h2>&lt;INTEGER_LITERAL: &lt;DECIMAL_LITERAL&gt; &gt;          
+    <br>&lt;DECIMAL_LITERAL: ["1"-"9"] (["0"-"9"])*&gt;          
+    <br>&lt;FLOATING_POINT_LITERAL: (["0"-"9"])+ "." (["0"-"9"])* (&lt;EXPONENT&gt;)? | "." (["0"-"9"])+ (&lt;EXPONENT&gt;)? | (["0"-"9"])+ &lt;EXPONENT&gt; | (["0"-"9"])+ (&lt;EXPONENT&gt;)?&gt;          
+    <br>&lt;EXPONENT: ["e","E"] (["+","-"])? (["0"-"9"])+&gt;          
+    <br>&lt;STRING_LITERAL1: "\"" (~["\"","\\","\n","\r"] | "\\" ["n","t","r","\\","\""])* "\""&gt;          
+    <br>&lt;STRING_LITERAL2: "\'" (~["\'","\\","\n","\r"] | "\\" ["n","t","r","\\","\'"])* "\'"&gt;          
+    <br>&lt;COLOR_LITERAL_RGB: "#" ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"]&gt;          
+    <br>&lt;COLOR_LITERAL_RGBA: "#" ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"] ["0"-"9","A"-"F"]&gt;          
+    <br><h2>Bezeichner</h2>Die folgenden Zeichen werden eventuell, abh&auml;ngig von den installierten Schriftarten, nicht korrekt angezeigt.          
+    <br>IDENTIFIER: &lt;LETTER&gt; (&lt;LETTER&gt; | &lt;DIGIT&gt;)*          
+    <br>LETTER: ["$","A"-"Z","_","a"-"z","&#x00c0;"-"&#x00d6;","&#x00d8;"-"&#x00f6;","&#x00f8;"-"&#x00ff;","&#x0100;"-"&#x1ffc;","&#x3041;"-"&#x318e;","&#x3300;"-"&#x337f;","&#x3400;"-"&#x3d2d;","&#x4e00;"-"&#x9fcc;","&#xf900;"-"&#xfa69;"]          
+    <br>DIGIT: ["0"-"9","&#x06f0;"-"&#x06f9;","&#x0966;"-"&#x096f;","&#x09e6;"-"&#x09ef;","&#x0a66;"-"&#x0a6f;","&#x0ae6;"-"&#x0aef;","&#x0b66;"-"&#x0b6f;","&#x0be6;"-"&#x0bef;","&#x0c66;"-"&#x0c6f;","&#x0ce6;"-"&#x0cef;","&#x0d66;"-"&#x0d6f;","&#x0e50;"-"&#x0e59;","&#x0ed0;"-"&#x0ed9;","&#x1040;"-"&#x1049;"]          
+    <br><H2>Produktionen</H2>Das Start-Nicht-Terminal ist Parse.           
+    <TABLE>        
+ <!-- Special token -->
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod1">Parse</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod2">Sequence</A> ( ( <A HREF="#prod3">Program</A> | <A HREF="#prod4">Procedure</A> | <A HREF="#prod5">Method</A> | <A HREF="#prod6">UserClass</A> | <A HREF="#prod7">Import</A> ) <A HREF="#prod2">Sequence</A> )* &lt;EOF&gt;</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod3">Program</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"programm" <A HREF="#prod2">Sequence</A> "*programm"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod4">Procedure</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"anweisung" <A HREF="#prod8">Name</A> ( <A HREF="#prod9">Parameters</A> )? ( ":" <A HREF="#prod10">Type</A> )? <A HREF="#prod2">Sequence</A> "*anweisung"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod6">UserClass</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"klasse" <A HREF="#prod8">Name</A> ( "erweitert" <A HREF="#prod8">Name</A> )? ( ( <A HREF="#prod11">UserMethod</A> | <A HREF="#prod12">UserProperty</A> ) )* "*klasse"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod11">UserMethod</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"methode" <A HREF="#prod8">Name</A> ( <A HREF="#prod9">Parameters</A> )? ( ":" <A HREF="#prod10">Type</A> )? <A HREF="#prod2">Sequence</A> "*methode"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod12">UserProperty</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod8">Name</A> ( "," <A HREF="#prod8">Name</A> )* ":" <A HREF="#prod10">Type</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod5">Method</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"methode" <A HREF="#prod8">Name</A> ( <A HREF="#prod9">Parameters</A> )? ( ":" <A HREF="#prod10">Type</A> )? <A HREF="#prod2">Sequence</A> "*methode"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod9">Parameters</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"(" ( <A HREF="#prod13">Parameter</A> ( "," <A HREF="#prod13">Parameter</A> )* )? ")"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod13">Parameter</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod8">Name</A> ( "," <A HREF="#prod8">Name</A> )* ":" <A HREF="#prod10">Type</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod7">Import</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"einf&uuml;gen" <A HREF="#prod14">File</A> ( "," <A HREF="#prod14">File</A> )* "*einf&uuml;gen"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod2">Sequence</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( ( <A HREF="#prod15">Loop</A> | <A HREF="#prod16">IfElse</A> | <A HREF="#prod17">With</A> | <A HREF="#prod18">Statement</A> ) )*</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod15">Loop</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( "wiederhole" ( <A HREF="#prod19">RepeatForever</A> | <A HREF="#prod20">RepeatUntil</A> | <A HREF="#prod21">RepeatPreWhile</A> | <A HREF="#prod22">RepeatTimes</A> | <A HREF="#prod23">RepeatPostWhile</A> ) | <A HREF="#prod24">WhileDo</A> )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod16">IfElse</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"wenn" <A HREF="#prod25">Expression</A> "dann" <A HREF="#prod2">Sequence</A> ( "sonst" <A HREF="#prod2">Sequence</A> )? "*wenn"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod17">With</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"f&uuml;r" <A HREF="#prod25">Expression</A> <A HREF="#prod2">Sequence</A> "*f&uuml;r"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod19">RepeatForever</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"immer" <A HREF="#prod2">Sequence</A> "*wiederhole"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod22">RepeatTimes</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod25">Expression</A> "mal" <A HREF="#prod2">Sequence</A> "*wiederhole"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod20">RepeatUntil</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"bis" <A HREF="#prod25">Expression</A> <A HREF="#prod2">Sequence</A> "*wiederhole"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod21">RepeatPreWhile</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"solange" <A HREF="#prod25">Expression</A> <A HREF="#prod2">Sequence</A> "*wiederhole"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod23">RepeatPostWhile</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod2">Sequence</A> "*wiederhole" "solange" <A HREF="#prod25">Expression</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod24">WhileDo</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"solange" <A HREF="#prod25">Expression</A> "tue" <A HREF="#prod2">Sequence</A> "*solange"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod18">Statement</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( <A HREF="#prod26">Declaration</A> | <A HREF="#prod27">Command</A> | <A HREF="#prod28">Breakpoint</A> | <A HREF="#prod29">Stop</A> )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod28">Breakpoint</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"haltepunkt"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod29">Stop</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"beenden"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod26">Declaration</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod8">Name</A> ( "," <A HREF="#prod8">Name</A> )* ":" <A HREF="#prod10">Type</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod27">Command</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod30">Function</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>|</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod31">Assignment</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>|</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod32">PropertyRead</A> ( "." <A HREF="#prod27">Command</A> )?</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod31">Assignment</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod33">PropertyWrite</A> <A HREF="#prod34">AssignmentOperator</A> <A HREF="#prod25">Expression</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod34">AssignmentOperator</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"="</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>|</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>":="</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod25">Expression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod35">AndExpression</A> ( "oder" <A HREF="#prod35">AndExpression</A> )*</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod35">AndExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod36">EqualityExpression</A> ( "und" <A HREF="#prod36">EqualityExpression</A> )*</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod36">EqualityExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod37">RelationalExpression</A> ( "=" <A HREF="#prod37">RelationalExpression</A> | "&lt;&gt;" <A HREF="#prod37">RelationalExpression</A> )?</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod37">RelationalExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod38">AdditiveExpression</A> ( "&lt;" <A HREF="#prod38">AdditiveExpression</A> | "&gt;" <A HREF="#prod38">AdditiveExpression</A> | "&lt;=" <A HREF="#prod38">AdditiveExpression</A> | "&gt;=" <A HREF="#prod38">AdditiveExpression</A> )?</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod38">AdditiveExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod39">MultiplicativeExpression</A> ( "+" <A HREF="#prod39">MultiplicativeExpression</A> | "-" <A HREF="#prod39">MultiplicativeExpression</A> )*</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod39">MultiplicativeExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod40">UnaryExpression</A> ( "*" <A HREF="#prod40">UnaryExpression</A> | "/" <A HREF="#prod40">UnaryExpression</A> )*</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod40">UnaryExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( "-" <A HREF="#prod41">Pow</A> | "nicht" <A HREF="#prod41">Pow</A> | <A HREF="#prod41">Pow</A> )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod41">Pow</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( <A HREF="#prod42">PrimaryExpression</A> ( "^" <A HREF="#prod41">Pow</A> )? )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod42">PrimaryExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( <A HREF="#prod43">Literal</A> | <A HREF="#prod30">Function</A> | <A HREF="#prod32">PropertyRead</A> | "(" <A HREF="#prod25">Expression</A> ")" ) ( <A HREF="#prod44">PostPrimaryExpression</A> )?</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod44">PostPrimaryExpression</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( "." ( <A HREF="#prod30">Function</A> | <A HREF="#prod32">PropertyRead</A> ) )+</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod32">PropertyRead</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( <A HREF="#prod8">Name</A> | "ergebnis" | "selbst" )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod33">PropertyWrite</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( <A HREF="#prod8">Name</A> | "ergebnis" )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod30">Function</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod8">Name</A> <A HREF="#prod45">Arguments</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod45">Arguments</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"(" ( <A HREF="#prod25">Expression</A> ( "," <A HREF="#prod25">Expression</A> )* )? ")"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod43">Literal</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( <A HREF="#prod46">IntNumber</A> | <A HREF="#prod47">DoubleNumber</A> | <A HREF="#prod48">Text</A> | <A HREF="#prod49">BooleanLiteral</A> | <A HREF="#prod50">Color</A> | <A HREF="#prod51">LineStyle</A> | <A HREF="#prod52">FillStyle</A> | <A HREF="#prod53">Alignment</A> | <A HREF="#prod54">ColorLiteral</A> )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod49">BooleanLiteral</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"wahr"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>|</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>"falsch"</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod50">Color</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( "gelb" | "rot" | "gr&uuml;n" | "blau" | "wei&szlig;" | "schwarz" | "braun" | "hellblau" | "hellgrün" | "grau" | "hellgrau" )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod54">ColorLiteral</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( ( &lt;COLOR_LITERAL_RGB&gt; ) | ( &lt;COLOR_LITERAL_RGBA&gt; ) )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod51">LineStyle</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( "gestrichelt" | "durchgezogen" | "gepunktelt" | "gestrichpunktelt" | "unsichtbar" )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod52">FillStyle</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( "ausgemalt" | "schraffiert" | "kariert" | "durchsichtig" )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod53">Alignment</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( "zentriert" | "linksb&uuml;ndig" | "rechtsb&uuml;ndig" | "obenb&uuml;ndig" | "untenb&uuml;ndig" )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod8">Name</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>&lt;IDENTIFIER&gt;</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod10">Type</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>&lt;IDENTIFIER&gt;</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod14">File</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod55">TextRaw</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod48">Text</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE><A HREF="#prod55">TextRaw</A></TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod55">TextRaw</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>( &lt;STRING_LITERAL1&gt; | &lt;STRING_LITERAL2&gt; )</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod46">IntNumber</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>&lt;INTEGER_LITERAL&gt;</TD>
+</TR>
+<TR>
+<TD ALIGN=RIGHT VALIGN=BASELINE><A NAME="prod47">DoubleNumber</A></TD>
+<TD ALIGN=CENTER VALIGN=BASELINE>::=</TD>
+<TD ALIGN=LEFT VALIGN=BASELINE>&lt;FLOATING_POINT_LITERAL&gt;</TD>
+</TR>   
+    </TABLE>     
+  </BODY>
+</HTML>

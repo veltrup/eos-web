@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Farbe</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <p><img src="../../../images/eos2.png" alt="EOS2"></p>
+        <h1>Farbe</h1>
+        <p>Es gibt folgende vordefinierte Werte: 
+        </p>    
+        <p>
+gelb, rot, gr&uuml;n, blau, wei&szlig;, schwarz, braun, hellblau, hellgr&uuml;n, grau, hellgrau
+        </p>
+        <p>
+        Alternativ kann eine Farbe auch als HTML-Code angegeben werden. #RRGGBB oder #RRGGBBAA.
+        Hier steht R&nbsp;f&uuml;r&nbsp;rot, B&nbsp;f&uuml;r&nbsp;blau, G&nbsp;f&uuml;r&nbsp;gr&uuml;n und A&nbsp;f&uuml;r&nbsp;Transparenz.
+        Alle Werte reichen von 00 bis FF.
+        </p>
+        <h2>Konstanten</h2>
+        <p>
+         gelb, rot, gr&uuml;n, blau, wei&szlig;, schwarz, braun, hellblau, hellgr&uuml;n, grau, hellgrau
+         </p> 
+        <h2>Methoden</h2>
+<h3>gr&uuml;nLesen():Zahl</h3>
+<p>Der Gr&uuml;nanteil der Farbe 0 bis 255.</p>
+<h3>rotLesen():Zahl</h3>
+<p>Der Rotanteil der Farbe 0 bis 255.</p>
+<h3>blauLesen():Zahl</h3>
+<p>Der Blauanteil der Farbe 0 bis 255.</p>
+<h3>alphaLesen():Zahl</h3>
+<p>Die Transparenz der Farbe 0 bis 255.</p>
+<h3>heller():Farbe</h3>
+<p>Erzeugt eine hellere Farbe.</p>
+<h3>dunkler():Farbe</h3>
+<p>Erzeugt eine dunklere Farbe.</p>     
+        <h2>Verwendung</h2>
+        Die Farbe wird f&uuml;r folgende Methoden und Attribute ben&ouml;tigt.
+        <ul>
+<li>Fenster.gitterfarbeSetzen(farbe:Farbe)</li>
+<li>Fenster.gitterfarbeLesen():Farbe</li>
+<li>Fenster.gitterfarbe:Farbe</li>
+<li>Fenster.hintergrundFarbeSetzen(farbe:Farbe)</li>
+<li>Fenster.hintergrundFarbeLesen():Farbe</li>
+<li>Fenster.hintergrundFarbe:Farbe</li>       
+<li>Gef&uuml;llteFigur.f&uuml;llfarbeSetzen(farbe:Farbe)</li>
+<li>Gef&uuml;llteFigur.f&uuml;llfarbeLesen():Farbe</li>
+<li>Gef&uuml;llteFigur.f&uuml;llfarbe:Farbe</li>
+<li>Gruppe.randfarbeSetzen(farbe:Farbe)</li>
+<li>Gruppe.f&uuml;llfarbeSetzen(farbe:Farbe)</li>
+<li>Linie.farbeSetzen(farbe:Farbe)</li>
+<li>Linie.farbeLesen():Farbe</li>
+<li>Linie.farbe:Farbe</li>
+<li>StrichFigur.randfarbeSetzen(farbe:Farbe)</li>
+<li>StrichFigur.randfarbeLesen():Farbe</li>
+<li>StrichFigur.randfarbe:Farbe</li>
+<li>Textfeld.schriftfarbeSetzen(farbe:Farbe)</li>
+<li>Textfeld.schriftfarbeLesen():Farbe</li>
+<li>Textfeld.schriftfarbe:Farbe</li>
+<li>Turtle.farbeSetzen(farbe:Farbe)</li>
+        </ul>        
+<h2> Beispiel</h2>
+<code>k:Kreis<br>
+k.f&uuml;llfarbeSetzen(<span style="color:blue">rot</span>)</code>               
+        <h2>BNF</h2>
+Farbe :=  "gelb" | "rot" | "gr&uuml;n" | "blau" | "wei&szlig;" | "schwarz" | "braun" | "hellblau" | "hellgr&uuml;n" | "grau" | "hellgrau" <br>
+    </body>
+</html>
