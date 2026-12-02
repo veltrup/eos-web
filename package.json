@@ -1,0 +1,21 @@
+{
+  "name": "eos-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EOS 2 (Einfache objektorientierte Sprache) as an offline single-page web app",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
