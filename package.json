@@ -17,5 +17,7 @@
     "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.15.0"
+  "packageManager": "pnpm@12.15.0",
+  "license": "CC-BY-NC-SA-4.0",
+  "author": "Holger Veltrup"
 }

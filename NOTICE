@@ -1,0 +1,20 @@
+EOS Web
+Copyright (c) 2026 Holger Veltrup
+
+A browser port of EOS 2 (Einfache objektorientierte Sprache).
+
+Based on EOS 2 by Peter (Lathanda) Schneider, https://eos.lathanda.de/,
+licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+EOS was originally created by Martin Pabst.
+
+Taken from EOS 2 1.0.22, partly adapted:
+- language definition, error messages, auto completion and templates (src/data/lang/)
+- help pages and the EOS logo (src/data/help/)
+- example programs (src/data/examples/); the example images are public domain
+  (Public Domain Vectors)
+- interpreter and graphics semantics, re-implemented in TypeScript from the Java sources
+
+Changes: the Java application was rewritten as a TypeScript web app with its own
+editor, user interface and icons. The INCORS icons of EOS 2 are not used.
+
+EOS Web is licensed under the same terms, CC BY-NC-SA 4.0; see LICENSE.
